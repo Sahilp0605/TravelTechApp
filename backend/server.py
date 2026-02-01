@@ -400,6 +400,87 @@ async def root():
 async def health_check():
     return {"status": "healthy", "timestamp": datetime.utcnow().isoformat()}
 
+@api_router.post("/demo/create-sample-trip")
+async def create_sample_trip():
+    """Create a sample trip with voucher for demo purposes"""
+    # Create demo user
+    demo_user = User(
+        email="demo@journeyhub.com",
+        name="Demo Traveler",
+        user_type="traveler"
+    )
+    await db.users.delete_many({"email": demo_user.email})
+    await db.users.insert_one(demo_user.dict())
+    
+    # Create sample itinerary
+    start_date = datetime.utcnow() + timedelta(days=7)
+    activities = [
+        Activity(
+            title="City Tour",
+            description="Explore the historic city center with a local guide",
+            location="Downtown",
+            scheduled_time=start_date + timedelta(hours=9),
+            duration_minutes=180,
+            activity_type="tour"
+        ),
+        Activity(
+            title="Traditional Lunch",
+            description="Enjoy authentic local cuisine at a renowned restaurant",
+            location="Old Quarter",
+            scheduled_time=start_date + timedelta(hours=12, minutes=30),
+            duration_minutes=90,
+            activity_type="meal"
+        ),
+        Activity(
+            title="Museum Visit",
+            description="Discover ancient artifacts and cultural history",
+            location="National Museum",
+            scheduled_time=start_date + timedelta(hours=15),
+            duration_minutes=120,
+            activity_type="tour"
+        )
+    ]
+    
+    itinerary = Itinerary(
+        voucher_id="",
+        user_id=demo_user.id,
+        trip_name="Paris Adventure",
+        destination="Paris, France",
+        start_date=start_date,
+        end_date=start_date + timedelta(days=3),
+        activities=activities
+    )
+    await db.itineraries.insert_one(itinerary.dict())
+    
+    # Generate voucher with QR code
+    voucher_code = f"TRV-{uuid.uuid4().hex[:8].upper()}"
+    qr = qrcode.QRCode(version=1, box_size=10, border=5)
+    qr.add_data(f"travelapp://voucher/{voucher_code}")
+    qr.make(fit=True)
+    
+    img = qr.make_image(fill_color="black", back_color="white")
+    buffer = BytesIO()
+    img.save(buffer, format='PNG')
+    qr_code_base64 = base64.b64encode(buffer.getvalue()).decode()
+    
+    voucher = Voucher(
+        voucher_code=voucher_code,
+        itinerary_id=itinerary.id,
+        qr_code_base64=qr_code_base64
+    )
+    await db.vouchers.insert_one(voucher.dict())
+    
+    return {
+        "status": "success",
+        "message": "Sample trip created successfully",
+        "data": {
+            "user": demo_user.dict(),
+            "itinerary": itinerary.dict(),
+            "voucher_code": voucher_code,
+            "qr_code_base64": qr_code_base64
+        }
+    }
+
 # Include the router in the main app
 app.include_router(api_router)
 
