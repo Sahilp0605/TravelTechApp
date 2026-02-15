@@ -78,7 +78,43 @@ export default function DiscoverScreen() {
     try {
       const base64Data = image.split(',')[1];
       const response = await monumentAPI.identify(base64Data, user?.id);
-      setResult(response.data.data);
+      
+      // Parse the response - it's a text response from Gemini
+      const aiResponse = response.data.data;
+      
+      // Try to extract JSON if present, otherwise use the text as-is
+      let parsedData;
+      try {
+        // Look for JSON in the response
+        const jsonMatch = aiResponse.match(/\{[\s\S]*\}/);
+        if (jsonMatch) {
+          parsedData = JSON.parse(jsonMatch[0]);
+        } else {
+          // If no JSON, structure the text response
+          parsedData = {
+            monument_name: "Identified Location",
+            description: aiResponse,
+            historical_info: "",
+            location: "",
+            nearby_hotels: [],
+            nearby_restaurants: [],
+            nearby_attractions: []
+          };
+        }
+      } catch (e) {
+        // Fallback to text display
+        parsedData = {
+          monument_name: "Monument Information",
+          description: aiResponse,
+          historical_info: "",
+          location: "",
+          nearby_hotels: [],
+          nearby_restaurants: [],
+          nearby_attractions: []
+        };
+      }
+      
+      setResult(parsedData);
     } catch (error: any) {
       if (error.response?.status === 404) {
         Alert.alert(
