@@ -197,9 +197,86 @@ export default function DiscoverScreen() {
         )}
 
         {result && (
-          <View style={styles.resultCard}>
-            <Text style={styles.resultTitle}>Monument Information</Text>
-            <Text style={styles.resultText}>{result}</Text>
+          <View style={styles.resultContainer}>
+            <View style={styles.resultHeader}>
+              <Ionicons name="location" size={32} color="#3b5998" />
+              <Text style={styles.resultTitle}>{result.monument_name}</Text>
+            </View>
+
+            {result.location && (
+              <View style={styles.resultSection}>
+                <View style={styles.sectionHeader}>
+                  <Ionicons name="map-outline" size={20} color="#3b5998" />
+                  <Text style={styles.sectionTitle}>Location</Text>
+                </View>
+                <Text style={styles.sectionText}>{result.location}</Text>
+              </View>
+            )}
+
+            {result.description && (
+              <View style={styles.resultSection}>
+                <View style={styles.sectionHeader}>
+                  <Ionicons name="information-circle-outline" size={20} color="#3b5998" />
+                  <Text style={styles.sectionTitle}>Description</Text>
+                </View>
+                <Text style={styles.sectionText}>{result.description}</Text>
+              </View>
+            )}
+
+            {result.historical_info && (
+              <View style={styles.resultSection}>
+                <View style={styles.sectionHeader}>
+                  <Ionicons name="time-outline" size={20} color="#3b5998" />
+                  <Text style={styles.sectionTitle}>Historical Information</Text>
+                </View>
+                <Text style={styles.sectionText}>{result.historical_info}</Text>
+              </View>
+            )}
+
+            {result.nearby_hotels && result.nearby_hotels.length > 0 && (
+              <View style={styles.resultSection}>
+                <View style={styles.sectionHeader}>
+                  <Ionicons name="bed-outline" size={20} color="#3b5998" />
+                  <Text style={styles.sectionTitle}>Nearby Hotels</Text>
+                </View>
+                {result.nearby_hotels.map((hotel: string, index: number) => (
+                  <View key={index} style={styles.listItem}>
+                    <Ionicons name="checkmark-circle" size={16} color="#4CAF50" />
+                    <Text style={styles.listItemText}>{hotel}</Text>
+                  </View>
+                ))}
+              </View>
+            )}
+
+            {result.nearby_restaurants && result.nearby_restaurants.length > 0 && (
+              <View style={styles.resultSection}>
+                <View style={styles.sectionHeader}>
+                  <Ionicons name="restaurant-outline" size={20} color="#3b5998" />
+                  <Text style={styles.sectionTitle}>Nearby Restaurants</Text>
+                </View>
+                {result.nearby_restaurants.map((restaurant: string, index: number) => (
+                  <View key={index} style={styles.listItem}>
+                    <Ionicons name="checkmark-circle" size={16} color="#FF9800" />
+                    <Text style={styles.listItemText}>{restaurant}</Text>
+                  </View>
+                ))}
+              </View>
+            )}
+
+            {result.nearby_attractions && result.nearby_attractions.length > 0 && (
+              <View style={styles.resultSection}>
+                <View style={styles.sectionHeader}>
+                  <Ionicons name="star-outline" size={20} color="#3b5998" />
+                  <Text style={styles.sectionTitle}>Nearby Attractions</Text>
+                </View>
+                {result.nearby_attractions.map((attraction: string, index: number) => (
+                  <View key={index} style={styles.listItem}>
+                    <Ionicons name="checkmark-circle" size={16} color="#2196F3" />
+                    <Text style={styles.listItemText}>{attraction}</Text>
+                  </View>
+                ))}
+              </View>
+            )}
           </View>
         )}
       </ScrollView>
