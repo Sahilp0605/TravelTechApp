@@ -398,20 +398,54 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '600',
   },
-  resultCard: {
+  resultContainer: {
     backgroundColor: 'white',
-    padding: 24,
     borderRadius: 16,
     marginTop: 24,
+    overflow: 'hidden',
+  },
+  resultHeader: {
+    backgroundColor: '#3b5998',
+    padding: 24,
+    alignItems: 'center',
   },
   resultTitle: {
-    fontSize: 20,
+    fontSize: 24,
+    fontWeight: 'bold',
+    color: 'white',
+    marginTop: 12,
+    textAlign: 'center',
+  },
+  resultSection: {
+    padding: 20,
+    borderBottomWidth: 1,
+    borderBottomColor: '#f0f0f0',
+  },
+  sectionHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 12,
+    gap: 8,
+  },
+  sectionTitle: {
+    fontSize: 18,
     fontWeight: 'bold',
     color: '#333',
-    marginBottom: 16,
   },
-  resultText: {
-    fontSize: 14,
+  sectionText: {
+    fontSize: 15,
+    color: '#666',
+    lineHeight: 24,
+  },
+  listItem: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    marginBottom: 8,
+    gap: 8,
+  },
+  listItemText: {
+    flex: 1,
+    fontSize: 15,
     color: '#666',
     lineHeight: 22,
   },
