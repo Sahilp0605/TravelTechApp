@@ -273,21 +273,97 @@ const styles = StyleSheet.create({
   },
   content: {
     flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
     padding: 24,
   },
-  message: {
-    fontSize: 24,
+  section: {
+    marginBottom: 24,
+  },
+  sectionTitle: {
+    fontSize: 18,
     fontWeight: 'bold',
     color: '#333',
-    marginTop: 24,
-    textAlign: 'center',
+    marginBottom: 12,
   },
-  description: {
-    fontSize: 16,
+  label: {
+    fontSize: 14,
     color: '#666',
-    marginTop: 12,
-    textAlign: 'center',
+    marginBottom: 8,
+  },
+  input: {
+    backgroundColor: 'white',
+    paddingHorizontal: 16,
+    paddingVertical: 14,
+    borderRadius: 12,
+    fontSize: 16,
+    borderWidth: 1,
+    borderColor: '#ddd',
+  },
+  row: {
+    flexDirection: 'row',
+  },
+  optionsRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 12,
+  },
+  optionButton: {
+    paddingHorizontal: 20,
+    paddingVertical: 12,
+    borderRadius: 12,
+    backgroundColor: 'white',
+    borderWidth: 2,
+    borderColor: '#ddd',
+  },
+  optionButtonActive: {
+    backgroundColor: '#3b5998',
+    borderColor: '#3b5998',
+  },
+  optionText: {
+    fontSize: 14,
+    color: '#666',
+    fontWeight: '600',
+  },
+  optionTextActive: {
+    color: 'white',
+  },
+  optionsGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 12,
+  },
+  activityButton: {
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+    borderRadius: 20,
+    backgroundColor: 'white',
+    borderWidth: 1,
+    borderColor: '#ddd',
+  },
+  activityButtonActive: {
+    backgroundColor: '#3b5998',
+    borderColor: '#3b5998',
+  },
+  activityText: {
+    fontSize: 14,
+    color: '#666',
+  },
+  activityTextActive: {
+    color: 'white',
+  },
+  submitButton: {
+    backgroundColor: '#3b5998',
+    paddingVertical: 16,
+    borderRadius: 12,
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    gap: 12,
+    marginTop: 16,
+    marginBottom: 32,
+  },
+  submitButtonText: {
+    color: 'white',
+    fontSize: 18,
+    fontWeight: '600',
   },
 });
