@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import {
   View,
   Text,
@@ -11,10 +11,18 @@ import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useAuthStore } from '../store/authStore';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { registerForPushNotificationsAsync } from '../services/notifications';
 
 export default function HomeScreen() {
   const router = useRouter();
   const { user, logout } = useAuthStore();
+
+  useEffect(() => {
+    // Register for push notifications when user logs in
+    if (user) {
+      registerForPushNotificationsAsync(user.id).catch(console.error);
+    }
+  }, [user]);
 
   const handleLogout = async () => {
     await AsyncStorage.removeItem('user');
